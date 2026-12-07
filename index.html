@@ -176,6 +176,24 @@ h2{font-size:clamp(40px,7.4vw,84px);line-height:1;letter-spacing:-.02em;text-wra
 @media (min-width:900px){.autor.duas{grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:center}}
 
 /* ---------- como chega ---------- */
+.tambem{margin:18px 0 0;font-size:16px;color:var(--argila)}
+.formas{display:grid;gap:14px}
+.forma{display:flex;flex-direction:column;overflow:hidden;border-radius:30px;background:var(--osso)}
+.forma-img{aspect-ratio:4/3;overflow:hidden}
+.forma-img img{width:100%;height:100%;object-fit:cover;display:block}
+.forma.tela{background:var(--noite);color:var(--osso)}
+.forma.tela .forma-img{position:relative;background:radial-gradient(circle at 50% 60%,#3a1d10 0,var(--noite) 70%)}
+.forma.tela .forma-img img{position:absolute;top:28px;bottom:0;left:0;right:0;margin:0 auto;width:auto;height:calc(100% - 28px);object-fit:contain;border-radius:6px 6px 0 0;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.forma-txt{display:flex;flex-direction:column;flex:1;padding:clamp(24px,3vw,34px)}
+.forma-txt h3{font-size:clamp(26px,2.8vw,32px);line-height:1.05}
+.forma-preco{margin:8px 0 0;font-family:var(--serifa);font-size:clamp(40px,4.6vw,56px);line-height:1;letter-spacing:-.02em}
+.forma.papel .forma-preco{color:var(--terra)}
+.forma.tela .forma-preco{color:var(--sol)}
+.forma-txt>p:not(.forma-preco){margin:14px 0 26px;color:var(--argila);max-width:46ch}
+.forma.tela .forma-txt>p:not(.forma-preco){color:rgba(246,238,221,.78)}
+.forma-txt .botao,.forma-txt .espera{margin-top:auto;align-self:flex-start}
+.espera{display:inline-flex;align-items:center;min-height:58px;padding:14px 30px;border:1px dashed rgba(247,223,169,.5);border-radius:999px;font-weight:700;color:var(--sol)}
+@media (min-width:760px){.formas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .passos{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:p}
 .passos li{counter-increment:p;padding:clamp(24px,3vw,34px);border-radius:30px;background:var(--osso)}
 .passos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;margin-bottom:22px;border-radius:50%;background:var(--noite);color:var(--sol);font-family:var(--serifa);font-size:22px}
@@ -237,6 +255,7 @@ textarea{min-height:96px;resize:vertical}
 <a href="#livro">O livro</a>
 <a href="#mundo">O mundo de 2070</a>
 <a href="#autor">O autor</a>
+<a href="#formas">E-book</a>
 </div>
 <a class="pilula comprar" href="#pedido" data-pedido data-compra>Comprar autografado</a>
 </nav>
@@ -260,6 +279,7 @@ textarea{min-height:96px;resize:vertical}
 <p class="chamada">Exemplar autografado, direto com o autor.</p>
 <p class="detalhe">R$&nbsp;70,00 com frete incluso. Capa dura, 450 páginas. Só 200 exemplares.</p>
 <a class="botao" href="#pedido" data-pedido data-compra>Quero o meu</a>
+<p class="tambem">Prefere ler na tela? <a class="elo" href="#formas">O e-book Kindle sai por R$&nbsp;9,90.</a></p>
 </div>
 </div>
 </div>
@@ -285,6 +305,7 @@ textarea{min-height:96px;resize:vertical}
 <li>Editora Izyncor, 2025</li>
 <li>Capa dura</li>
 <li>450 páginas</li>
+<li>E-book Kindle</li>
 </ul>
 </div>
 </div>
@@ -373,6 +394,35 @@ textarea{min-height:96px;resize:vertical}
 <p>Advogado formado pela UFMT, cursa o mestrado em Letras na UNEMAT. Estéril é o seu romance de estreia.</p>
 <p><a class="elo" href="https://www.instagram.com/b.alvaresvilela/" target="_blank" rel="noopener">@b.alvaresvilela no Instagram</a>. No perfil, o destaque Leitores reúne quem já está com o livro.</p>
 </div>
+</div>
+</div>
+</section>
+
+<section class="sec colada" id="formas" aria-labelledby="t-formas">
+<div class="miolo">
+<div class="cabeca">
+<h2 id="t-formas">Duas formas de ler.</h2>
+<p>O exemplar autografado viaja pelos Correios até a sua casa. O e-book chega na hora, pela Amazon.</p>
+</div>
+<div class="formas">
+<article class="forma papel">
+<div class="forma-img"><img src="aberto.jpg" width="420" height="315" loading="lazy" alt="Exemplar de Estéril aberto, com a capa e a contracapa à mostra"></div>
+<div class="forma-txt">
+<h3>Autografado</h3>
+<p class="forma-preco">R$&nbsp;70,00</p>
+<p>Capa dura, com 450 páginas e dedicatória para quem você escolher. O frete já está no preço, e a tiragem para em 200 exemplares.</p>
+<a class="botao" href="#pedido" data-pedido data-compra>Comprar autografado</a>
+</div>
+</article>
+<article class="forma tela">
+<div class="forma-img"><img src="capa-kindle.jpg" width="520" height="764" loading="lazy" alt="Capa do e-book de Estéril"></div>
+<div class="forma-txt">
+<h3>E-book Kindle</h3>
+<p class="forma-preco">R$&nbsp;9,90</p>
+<p>Leia no Kindle ou no aplicativo gratuito da Amazon, que funciona no celular e no computador. Quem assina o Kindle+ lê sem pagar nada além da assinatura.</p>
+<p class="espera">Em breve na Amazon</p>
+</div>
+</article>
 </div>
 </div>
 </section>
