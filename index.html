@@ -69,9 +69,9 @@ h2{font-size:clamp(40px,7.4vw,84px);line-height:1;letter-spacing:-.02em;text-wra
 .ceu{position:sticky;top:0;z-index:1;display:grid;place-items:center;height:100vh;height:100svh;min-height:540px;overflow:hidden;color:var(--osso);text-align:center}
 .ceu-fundo{position:absolute;inset:-6%;background:#1a0d12 url(ceu.jpg) center/cover no-repeat;transform:scale(calc(1 + var(--s,0) * .12))}
 .ceu::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 85% at 50% 42%,rgba(14,10,20,.34),rgba(14,10,20,.84))}
-.aviso{position:relative;z-index:1;max-width:1100px;padding:76px var(--mx) 14vh;opacity:calc(1 - var(--s,0) * 1.7);transform:translateY(calc(var(--s,0) * -70px))}
+.aviso{position:relative;z-index:1;max-width:1100px;padding:76px var(--mx) 12vh;opacity:calc(1 - var(--s,0) * 1.7);transform:translateY(calc(var(--s,0) * -70px))}
 .aviso-local{margin:0 0 clamp(12px,2.4vh,22px);font-size:15px;font-weight:500;letter-spacing:.02em;color:var(--sol)}
-.aviso-frase{margin:0;font-family:var(--serifa);font-size:clamp(46px,min(10.4vw,14vh),128px);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+.aviso-frase{margin:0;font-family:var(--serifa);font-size:clamp(40px,min(10.4vw,11.5vh),120px);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
 .junto{white-space:nowrap}
 .aviso-data{margin:clamp(14px,3vh,26px) 0 0;font-size:clamp(18px,2.4vw,24px);font-weight:500}
 .aviso-data span{color:var(--brasa);white-space:nowrap}
@@ -80,6 +80,15 @@ h2{font-size:clamp(40px,7.4vw,84px);line-height:1;letter-spacing:-.02em;text-wra
 .aviso > :nth-child(2){animation-delay:.12s}
 .aviso > :nth-child(3){animation-delay:.3s}
 .aviso > :nth-child(4){animation-delay:.42s}
+.aviso > :nth-child(5){animation-delay:.54s}
+.aviso > :nth-child(6){animation-delay:.66s}
+.aviso-enredo{margin:clamp(16px,3vh,28px) auto 0;max-width:40ch;font-size:clamp(17px,2vw,20px);line-height:1.45;color:rgba(246,238,221,.9);text-wrap:balance}
+.aviso-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(16px,3vh,26px)}
+.aviso-acoes .botao{min-height:50px;padding:12px 26px;font-size:16px}
+.botao.vazado{background:transparent;color:var(--sol);box-shadow:inset 0 0 0 1px rgba(247,223,169,.55)}
+.botao.vazado:hover{background:rgba(247,223,169,.12)}
+@media (max-height:760px){.aviso-credito{display:none}.aviso{padding-bottom:16vh}.aviso-enredo{font-size:16px}}
+@media (max-height:620px){.aviso-enredo{display:none}}
 @keyframes surgir{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
 /* ---------- o livro sobe do horizonte ---------- */
@@ -97,6 +106,14 @@ h2{font-size:clamp(40px,7.4vw,84px);line-height:1;letter-spacing:-.02em;text-wra
 .botao[disabled]{opacity:.6;cursor:default}
 .chao .botao{margin-top:28px}
 
+/* ---------- barra de compra no celular ---------- */
+.barra{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(14,10,20,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--osso);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);transform:translateY(160%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.barra.ver{transform:none;visibility:visible;transition:transform .25s ease}
+.barra p{margin:0;font-size:15px;line-height:1.25}
+.barra b{display:block}
+.barra .botao{min-height:46px;padding:10px 22px;font-size:15px}
+@media (min-width:760px){.barra{display:none}}
+
 /* ---------- seções ---------- */
 .sec{padding:clamp(72px,11vw,150px) var(--mx)}
 .sec.colada{padding-top:0}
@@ -105,6 +122,7 @@ h2{font-size:clamp(40px,7.4vw,84px);line-height:1;letter-spacing:-.02em;text-wra
 .prosa{max-width:62ch}
 .prosa p:last-child{margin-bottom:0}
 .dados{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0;padding:0;list-style:none}
+.amostra{margin:26px 0 0;font-size:18px}
 .dados li{padding:7px 14px;border:1px solid var(--fio);border-radius:999px;font-size:15px;color:var(--argila)}
 @media (min-width:900px){
   body{font-size:18px}
@@ -150,6 +168,14 @@ h2{font-size:clamp(40px,7.4vw,84px);line-height:1;letter-spacing:-.02em;text-wra
   .peca.escura,.peca.brasa{grid-column:span 2}
   .peca.meia{grid-column:span 3}
 }
+
+.explorar{grid-column:1/-1}
+.explorar summary{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--osso);font-weight:700;cursor:pointer;list-style:none}
+.explorar summary::-webkit-details-marker{display:none}
+.explorar summary::after{content:"+";font-family:var(--serifa);font-size:26px;line-height:1;color:var(--argila)}
+.explorar[open] summary::after{content:"\2212"}
+.explorar-mais{display:grid;gap:14px;margin-top:14px}
+@media (min-width:760px){.explorar-mais{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- o calor que já chegou ---------- */
 .real{margin:0 clamp(8px,1.6vw,22px);padding:clamp(64px,9vw,120px) calc(var(--mx) - 8px);border-radius:44px;background:var(--noite);color:var(--osso)}
@@ -202,6 +228,13 @@ h2{font-size:clamp(40px,7.4vw,84px);line-height:1;letter-spacing:-.02em;text-wra
 @media (min-width:760px){.passos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---------- pedido ---------- */
+.perguntas{border-top:1px solid var(--fio)}
+.pergunta{border-bottom:1px solid var(--fio)}
+.pergunta summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+.pergunta summary::-webkit-details-marker{display:none}
+.pergunta summary::after{content:"+";flex:none;font-family:var(--serifa);font-size:28px;line-height:1;color:var(--argila)}
+.pergunta[open] summary::after{content:"\2212"}
+.pergunta p{margin:0 0 22px;max-width:56ch;color:var(--argila)}
 .etiqueta{margin-top:26px;overflow:hidden;border-radius:30px;background:var(--noite);color:var(--osso)}
 .etiqueta img{display:none;width:100%}
 .etiqueta div{padding:22px 26px 24px}
@@ -268,6 +301,11 @@ textarea{min-height:96px;resize:vertical}
 <p class="aviso-frase"><span class="junto">Preparem-se</span> para o dia da Evacuação.</p>
 <p class="aviso-data">31 de dezembro de 2070. <span id="faltam"></span></p>
 <p class="aviso-credito">Aviso espalhado pelos postes da cidade em Estéril, romance de Bruno Álvares.</p>
+<p class="aviso-enredo">Daniel precisa de um visto humanitário para deixar Cuiabá com o pai antes do fim do prazo. Uma distopia climática nascida no Cerrado.</p>
+<div class="aviso-acoes">
+<a class="botao" href="#pedido" data-pedido data-compra>Comprar autografado</a>
+<a class="botao vazado" href="capitulo-1.html">Ler o capítulo 1</a>
+</div>
 </div>
 </header>
 
@@ -307,6 +345,7 @@ textarea{min-height:96px;resize:vertical}
 <li>450 páginas</li>
 <li>E-book Kindle</li>
 </ul>
+<p class="amostra"><a class="elo" href="capitulo-1.html">Leia o capítulo 1 de graça</a>, antes de escolher o seu exemplar.</p>
 </div>
 </div>
 </section>
@@ -346,6 +385,9 @@ textarea{min-height:96px;resize:vertical}
 <h3 class="cifra">50<span class="grau">°C</span></h3>
 <p>Lá fora, o termômetro passa dos cinquenta graus. Dentro de casa, a luta é manter o ambiente abaixo dos trinta.</p>
 </article>
+<details class="explorar">
+<summary>Explorar o mundo de Estéril</summary>
+<div class="explorar-mais">
 <article class="peca meia">
 <h3>Como o Brasil acabou</h3>
 <ol class="datas">
@@ -363,6 +405,8 @@ textarea{min-height:96px;resize:vertical}
 <li><b>República de Mato Grosso</b><span>Solo estéril. A capital será evacuada.</span></li>
 </ul>
 </article>
+</div>
+</details>
 </div>
 </div>
 </section>
@@ -438,6 +482,24 @@ textarea{min-height:96px;resize:vertical}
 <li><h3>Pague R$&nbsp;70,00</h3><p>O pagamento é pelo Mercado Pago, com Pix ou cartão em até 2x sem juros.</p></li>
 <li><h3>Receba pelos Correios</h3><p>Eu autografo o seu exemplar e posto. O código de rastreio chega por mensagem.</p></li>
 </ol>
+</div>
+</section>
+
+<section class="sec colada" id="duvidas" aria-labelledby="t-duvidas">
+<div class="miolo duas">
+<div class="fixa">
+<h2 id="t-duvidas">Antes do pedido.</h2>
+</div>
+<div class="perguntas">
+<details class="pergunta"><summary>Quando o livro sai daqui?</summary><p>Eu posto o exemplar em até dois dias úteis depois da confirmação do pagamento. O código de rastreio chega por mensagem.</p></details>
+<details class="pergunta"><summary>Quanto tempo leva para chegar?</summary><p>Depende do seu CEP e do prazo dos Correios. O rastreio mostra cada etapa e a previsão de entrega.</p></details>
+<details class="pergunta"><summary>Como funciona a dedicatória?</summary><p>Escreva no formulário o nome de quem vai receber o livro. Pode ser o seu nome ou o de quem vai ganhar o presente, e eu dedico o exemplar a essa pessoa.</p></details>
+<details class="pergunta"><summary>Posso comprar mais de um exemplar?</summary><p>Pode. Cada pedido vale por um exemplar, com a sua própria dedicatória. Para levar dois, faça dois pedidos.</p></details>
+<details class="pergunta"><summary>Como eu pago?</summary><p>O pagamento passa pelo Mercado Pago, por Pix ou cartão. Os dados do cartão ficam com o Mercado Pago e não passam por mim.</p></details>
+<details class="pergunta"><summary>E se a entrega der problema?</summary><p>Fale comigo no Instagram com o seu nome e o código de rastreio. Eu acompanho o caso com os Correios. Se o livro se perder ou chegar danificado, mando outro exemplar ou devolvo o valor, como você preferir.</p></details>
+<details class="pergunta"><summary>Clube de leitura, escola ou livraria pode comprar vários?</summary><p>Pode. Escreva no Instagram para combinarmos a quantidade e a entrega.</p></details>
+<details class="pergunta"><summary>Não tenho Kindle. Consigo ler o <span class="junto">e-book</span>?</summary><p>Consegue. O aplicativo gratuito da Amazon abre o e-book no celular e no computador.</p></details>
+</div>
 </div>
 </section>
 
@@ -539,6 +601,11 @@ textarea{min-height:96px;resize:vertical}
 
 </main>
 
+<div class="barra" id="barra">
+<p><b>Autografado</b> R$&nbsp;70 com frete</p>
+<a class="botao" href="#pedido" data-pedido data-compra>Comprar</a>
+</div>
+
 <footer class="rodape">
 <div class="miolo">
 <p class="assinatura">Estéril</p>
@@ -558,6 +625,19 @@ textarea{min-height:96px;resize:vertical}
   var dias = Math.round((alvo - hoje) / 86400000);
   var faltam = document.getElementById('faltam');
   if (faltam && dias > 1) faltam.textContent = 'Faltam ' + dias.toLocaleString('pt-BR') + ' dias.';
+
+  // Barra de compra: aparece depois da abertura e some perto do pedido.
+  var barra = document.getElementById('barra');
+  var abertura = document.getElementById('topo');
+  var pedido = document.getElementById('pedido');
+  function barraVer() {
+    var passou = abertura.getBoundingClientRect().bottom < 0;
+    var perto = pedido.getBoundingClientRect().top < window.innerHeight;
+    barra.classList.toggle('ver', passou && !perto);
+  }
+  window.addEventListener('scroll', barraVer, { passive: true });
+  window.addEventListener('resize', barraVer);
+  barraVer();
 
   // O aviso se apaga enquanto o livro sobe.
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
